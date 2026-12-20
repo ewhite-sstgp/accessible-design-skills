@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: design-task-app-home
+expected_outcome: |
+  A single index.html home screen that focuses on today, shows little at once, makes time concrete and has one clear add action.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: design-signup-form
+expected_outcome: |
+  A multi-step signup form with visible progress, persistent labels, inline specific errors, no redundant entry, and preserved data.

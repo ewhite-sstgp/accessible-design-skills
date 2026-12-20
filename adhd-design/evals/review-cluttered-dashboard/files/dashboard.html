@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>StudyHub</title>
+<style>
+body{font-family:sans-serif;margin:0}
+.banner{background:#e11;color:#fff;padding:8px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.carousel img{width:100%;height:220px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px}
+.card{border:1px solid #ccc;padding:8px}
+button{background:#06f;color:#fff;border:0;padding:8px 12px;margin:2px}
+.badge{background:red;color:#fff;border-radius:9px;padding:0 6px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.4)}}
+.chat{position:fixed;bottom:10px;right:10px;background:#0a0;color:#fff;padding:12px;animation:pulse 2s infinite}
+</style></head><body>
+<div class="banner">⚠ ONLY 3 HOURS LEFT to get 50% off Premium! Don't miss out!</div>
+<nav>Home | Courses | Library | Planner | Stats | Community | Store | Rewards | Settings | Help | Blog | Events | Careers</nav>
+<div class="carousel"><img src="promo1.jpg" alt=""><!-- rotates every 3s --></div>
+<h2>Welcome back! You've missed 6 days. Your streak is gone 😢</h2>
+<div class="grid">
+ <div class="card"><h3>Assignments <span class="badge">14</span></h3>
+  <ul><li>Essay draft – 12/3</li><li>Lab report – 12/4</li><li>Quiz 7 – done</li><li>Reading ch. 8 – 12/2</li><li>Quiz 6 – done</li><li>Problem set 9 – 12/6</li></ul></div>
+ <div class="card"><h3>Stats</h3><p>Hours: 14.2 · XP: 3,210 · Rank: #482 · Accuracy: 71%</p></div>
+ <div class="card"><h3>Recommended</h3><p>12 new courses picked for you</p></div>
+ <div class="card"><h3>Community <span class="badge">99+</span></h3><p>New posts</p></div>
+</div>
+<div><button>Submit</button><button>Save</button><button>Start studying</button><button>Upgrade</button><button>Share</button><button>Export</button></div>
+<form><input placeholder="Search"><select><option>Filter</option></select></form>
+<p id="err" style="color:red">Error: invalid input.</p>
+<div class="chat">💬 Need help? Chat with us!</div>
+<script>setTimeout(()=>alert('Rate us 5 stars!'),5000)</script>
+</body></html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-cluttered-dashboard
+expected_outcome: |
+  A ranked review in review.md that flags the blinking/pulsing motion and pop-ups, false urgency, shaming streak copy, too many equal buttons and nav items, vague error, and mixed done items; with specific fixes.
+context:
+  scaffold_script: place-files.sh
