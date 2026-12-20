@@ -41,6 +41,7 @@ Use this when you are building or changing a UI.
    - layout, navigation, lists, search, filters, motion → `references/layout-navigation.md`
    - copy, labels, instructions, forms, errors, onboarding, empty states → `references/words-forms.md`
    - deadlines, countdowns, reminders, notifications, multi-step tasks, saving and resuming → `references/time-tasks.md`
+   - ready-made code for labels, kind errors, autosave, undo toasts, reduced motion, progress, filters, resume and time labels → `references/patterns-html-css.md` (or `references/patterns-react.md` for React)
 3. **Don't overclaim or over-accommodate.** Don't strip a product of all delight: one purposeful moment of motion or colour is fine, and often helps. Don't label anything "ADHD mode" or treat users as broken (Spiel et al., 2022); these are good defaults for everyone.
 4. **In your final summary**, include a short "Considerate design" note listing the accommodations you made and any you chose not to make, with a word on why. Keep it to a few bullets.
 
@@ -69,6 +70,14 @@ Use this when asked to review, audit or critique an existing UI (code, screensho
 ```
 
 Impact means how badly it blocks the main job: **High** stops or derails it, **Medium** adds noticeable effort or stress, **Low** is polish. Don't change code in review mode unless asked; offer to.
+
+**Compact format.** When the review is for a pull request, a ticket or a quick check, or the person asks for something short, use a table instead, with P0 = High, P1 = Medium and P2 = Low:
+
+```markdown
+| Sev | Where | Problem | Fix | Principle · Grade |
+|---|---|---|---|---|
+| P0 | `Form.tsx:42` | Errors only say "Invalid" | "Enter a 5-digit ZIP, e.g. 65201" | 11 · B |
+```
 
 ## Evidence grades
 

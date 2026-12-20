@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>adhd-design: a Claude skill for ADHD-considerate UI</title>
+  <meta name="description" content="An open-source Claude skill that helps design and review user interfaces with ADHD in mind, backed by honestly graded evidence.">
+  <style>
+    :root {
+      --bg: #fafaf9; --surface: #ffffff; --text: #1c1917; --muted: #57534e; --border: #e7e5e4;
+      --accent: #0f766e; --accent-hover: #115e59; --accent-soft: #f0fdfa; --on-accent: #ffffff;
+      --grade-a-bg: #dcfce7; --grade-a-text: #166534;
+      --grade-b-bg: #dbeafe; --grade-b-text: #1e40af;
+      --grade-c-bg: #fef3c7; --grade-c-text: #92400e;
+      --radius: 10px; --max-w: 760px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141312; --surface: #1c1a18; --text: #f5f5f4; --muted: #a8a29e; --border: #2e2a27;
+        --accent: #2dd4bf; --accent-hover: #5eead4; --accent-soft: #132a27; --on-accent: #042f2e;
+        --grade-a-bg: #052e16; --grade-a-text: #86efac;
+        --grade-b-bg: #172554; --grade-b-text: #93c5fd;
+        --grade-c-bg: #451a03; --grade-c-text: #fcd34d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .kicker { font-size: 0.95rem; font-weight: 600; color: var(--accent); margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.125rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 62ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn { display: inline-block; padding: 0.7rem 1.25rem; border-radius: var(--radius); font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: transparent; color: var(--text); text-decoration: underline; text-underline-offset: 3px; padding-inline: 0.25rem; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--muted); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    nav.toc { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+    nav.toc a { margin-right: 1rem; }
+    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.35rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
+    h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+    p { margin: 0 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; margin-right: 0.4rem; vertical-align: middle; }
+    .grade-a { background: var(--grade-a-bg); color: var(--grade-a-text); }
+    .grade-b { background: var(--grade-b-bg); color: var(--grade-b-text); }
+    .grade-c { background: var(--grade-c-bg); color: var(--grade-c-text); }
+    .grade-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+    .grade-list li { margin-bottom: 0.75rem; color: var(--muted); font-size: 0.95rem; }
+    .grade-list strong { color: var(--text); }
+    .principles { padding-left: 1.4rem; margin: 0; }
+    .principles li { margin-bottom: 0.6rem; }
+    .principles strong { display: block; }
+    .principles span { color: var(--muted); font-size: 0.95rem; }
+    .demo-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.5rem 0 1.75rem; }
+    .demo-box { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; background: var(--surface); font-size: 0.95rem; }
+    .demo-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; display: block; }
+    .demo-box.after { background: var(--accent-soft); border-color: var(--accent); }
+    .demo-box.after .demo-label { color: var(--accent); }
+    .mock { font-size: 0.9rem; }
+    .mock .row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px dashed var(--border); }
+    .mock .row:last-child { border-bottom: 0; }
+    .mock .pill { font-size: 0.75rem; border: 1px solid var(--border); border-radius: 999px; padding: 0 0.5rem; white-space: nowrap; }
+    .mock .loud { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .mock .muted { color: var(--muted); }
+    .code-wrap { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.85rem 4.75rem 0.85rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem; overflow-x: auto; margin: 0.5rem 0 1.25rem; white-space: pre-wrap; }
+    .copy-btn { position: absolute; right: 0.6rem; top: 0.6rem; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .copy-btn:hover { border-color: var(--accent); }
+    footer { padding-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+    a { color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #bbb; }
+      body * { visibility: hidden; }
+      #quick-reference, #quick-reference * { visibility: visible; }
+      #quick-reference { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; padding: 0; }
+      #quick-reference .no-print { display: none; }
+      .principles li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="kicker">Open-source Claude skill</p>
+      <h1>adhd-design</h1>
+      <p class="lead">A Claude skill that designs and reviews user interfaces with ADHD in mind, backed by honestly graded research. Designing for ADHD also helps anyone who is tired, interrupted or stressed.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ewhite-sstgp/adhd-design/releases/latest/download/adhd-design.zip">Download the skill (.zip)</a>
+        <a class="btn btn-quiet" href="https://github.com/ewhite-sstgp/adhd-design">View on GitHub</a>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#quick-reference">The 12 principles</a>
+        <a href="#examples">Examples</a>
+        <a href="#no-skill">Use it without installing</a>
+        <a href="#install">Install</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>What it covers</h2>
+      <div class="grid">
+        <div class="card"><h3>Layout and navigation</h3><p>Chunking, one job per screen, one clear next step, fewer choices, forgiving search, predictable navigation and purposeful motion.</p></div>
+        <div class="card"><h3>Words and forms</h3><p>Plain writing, persistent labels, no redundant entry, autosave, specific blame-free errors, and undo instead of "are you sure?"</p></div>
+        <div class="card"><h3>Time, tasks and reminders</h3><p>Visible time, small steps with progress, if-then starts, calm notifications you can act on, and picking up where you left off.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Two modes</h2>
+      <div class="grid">
+        <div class="card"><h3>Design mode</h3><p>When Claude builds or restyles a UI, it applies twelve principles and ends with a short <em>Considerate design</em> note listing what it did. It works alongside your existing brand or design system.</p></div>
+        <div class="card"><h3>Review mode</h3><p>Ask <em>"review this page for ADHD"</em> or <em>"is this overwhelming?"</em> Claude returns ranked findings, each with its principle, evidence grade and a concrete before-and-after fix. For pull requests it can answer as a compact P0/P1/P2 table.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Evidence, graded honestly</h2>
+      <p>Every rule carries a grade, so you know what is proven and where testing with real users is still needed.</p>
+      <ul class="grade-list">
+        <li><span class="badge grade-a">Grade A</span> <strong>Research with people with ADHD</strong>, mostly meta-analyses: working memory, executive function, distractibility, time perception, delay aversion, emotional reactivity, if-then plans.</li>
+        <li><span class="badge grade-b">Grade B</span> <strong>Standards and transferable research</strong> (W3C WCAG 2.2, COGA): interruptions, choice overload, notifications, error messages.</li>
+        <li><span class="badge grade-c">Grade C</span> <strong>Practitioner and lived-experience guidance</strong> that hasn't been formally tested yet.</li>
+      </ul>
+    </section>
+
+    <section id="quick-reference">
+      <h2>The 12 principles</h2>
+      <p class="no-print">No AI needed: use this as a checklist in design reviews, writing and planning. <button type="button" class="btn btn-secondary" onclick="window.print()">Print or save as PDF</button></p>
+      <ol class="principles">
+        <li><strong>Show less at once; chunk the rest.</strong><span>One job per screen. Group long lists into a few named sets.</span></li>
+        <li><strong>Make the next step obvious.</strong><span>One visually dominant action; everything else quieter.</span></li>
+        <li><strong>Shrink decisions.</strong><span>Good defaults, a "pick for me" path, and filters that narrow.</span></li>
+        <li><strong>Keep it predictable.</strong><span>Same layout, names and navigation on every screen.</span></li>
+        <li><strong>Motion and sound only on purpose.</strong><span>Nothing autoplays or loops. Respect reduced motion.</span></li>
+        <li><strong>Don't make people remember.</strong><span>Show state, keep their place, autosave, never ask twice.</span></li>
+        <li><strong>Make time visible.</strong><span>"About 10 minutes", "due Friday 5 pm", bars for timers.</span></li>
+        <li><strong>Shorten the wait for a payoff.</strong><span>Small steps, each showing progress or a result.</span></li>
+        <li><strong>Interrupt rarely, and kindly.</strong><span>Batch notifications, quiet hours, easy to resume, no fake urgency.</span></li>
+        <li><strong>Write plainly and briefly.</strong><span>Important thing first. Buttons say what they do.</span></li>
+        <li><strong>Make mistakes cheap and blame-free.</strong><span>Undo over "are you sure?" Errors say how to fix it.</span></li>
+        <li><strong>Let people tune it.</strong><span>Calm mode, hide what they don't need, and test with real ADHD users.</span></li>
+      </ol>
+      <p class="no-print" style="margin-top:1rem">Sources and grades for every principle are in <a href="https://github.com/ewhite-sstgp/adhd-design/blob/main/adhd-design/references/sources.md">sources.md</a>.</p>
+    </section>
+
+    <section id="examples">
+      <h2>Examples: before and after</h2>
+
+      <h3>An error message</h3>
+      <div class="demo-pair">
+        <div class="demo-box"><span class="demo-label">Before</span>"Invalid input! Please fix the errors above and resubmit the form."</div>
+        <div class="demo-box after"><span class="demo-label">After: specific, blame-free</span>"The date needs a 4-digit year, like 20/12/2026. Your other answers are saved."</div>
+      </div>
+
+      <h3>A task list</h3>
+      <div class="demo-pair">
+        <div class="demo-box mock"><span class="demo-label">Before</span>
+          <div class="row"><span>Essay draft</span><span class="pill">12/3</span></div>
+          <div class="row"><span>Quiz 7 ✓</span><span class="pill">done</span></div>
+          <div class="row"><span>Reading ch. 8</span><span class="pill loud">OVERDUE</span></div>
+          <div class="row"><span>Lab report</span><span class="pill">12/4</span></div>
+          <div class="row"><span>Quiz 6 ✓</span><span class="pill">done</span></div>
+        </div>
+        <div class="demo-box after mock"><span class="demo-label">After: sorted, timed, done folded away</span>
+          <div class="row"><span><strong>Start here:</strong> Reading ch. 8</span><span class="pill">about 25 min</span></div>
+          <div class="row"><span>Essay draft</span><span class="pill">Thursday 5 pm</span></div>
+          <div class="row"><span>Lab report</span><span class="pill">Friday</span></div>
+          <div class="row muted"><span>▸ 2 done this week</span><span></span></div>
+        </div>
+      </div>
+
+      <h3>A reminder</h3>
+      <div class="demo-pair">
+        <div class="demo-box"><span class="demo-label">Before</span>"Reminder" (every 2 hours until checked)<br>"Your 41-day streak is about to die!"</div>
+        <div class="demo-box after"><span class="demo-label">After: once, specific, actionable</span>"Meditate · 10 min (or just 2)" &nbsp;[Start] [Done] [Snooze until after lunch]<br>"Your 41 days still count. Start again whenever you're ready."</div>
+      </div>
+
+      <h3>Search with filters on</h3>
+      <div class="demo-pair">
+        <div class="demo-box"><span class="demo-label">Before</span>"No results."</div>
+        <div class="demo-box after"><span class="demo-label">After: says why, offers the fix</span>"Nothing matches with the 'Quick' filter on." &nbsp;[Clear filters]</div>
+      </div>
+    </section>
+
+    <section id="no-skill">
+      <h2>Use it without installing anything</h2>
+      <p>Paste this into any Claude chat (or another AI assistant), with a screenshot of a website, form or app:</p>
+      <div class="code-wrap"><code id="audit-prompt">Look at this screenshot as someone with ADHD on a distracted day. Is it overwhelming? Give me the 3 changes that would make it calmest and easiest to use, most important first. For each: what's wrong, exactly what to change, and an example of the change.</code><button class="copy-btn" type="button" data-copy="audit-prompt">Copy</button></div>
+      <p>For your own project's rules, add this to a <code>CLAUDE.md</code>, <code>.cursorrules</code> or similar file:</p>
+      <div class="code-wrap"><code id="rules-snippet">## ADHD-considerate UI (adhd-design)
+- One job per screen; chunk long lists into a few named groups.
+- One visually dominant primary action per view.
+- Fewer choices: good defaults, a "pick for me" path, few filters.
+- Same layout, names and navigation everywhere.
+- No autoplay or looping animation; respect prefers-reduced-motion.
+- Visible labels; never ask twice; autosave; restore the user's place.
+- Show time concretely: "about 10 min", "Fri 5 pm".
+- Small steps, each with visible progress.
+- Notifications: opt-in, batched, quiet hours, actionable, no fake urgency.
+- Plain, short copy; buttons say what they do.
+- Errors say how to fix it, without blame; offer undo, not "are you sure?".
+- No guilt, shame or streak punishment in copy.
+- Let people turn off motion and hide what they don't use.</code><button class="copy-btn" type="button" data-copy="rules-snippet">Copy</button></div>
+    </section>
+
+    <section id="install">
+      <h2>Install in under a minute</h2>
+      <h3>Claude.ai or Claude Desktop</h3>
+      <p>Download <code>adhd-design.zip</code> from the button at the top and upload it under <strong>Settings → Capabilities → Skills</strong>.</p>
+      <h3>Claude Code</h3>
+      <p>Put the <code>adhd-design</code> folder in <code>~/.claude/skills/</code> (all projects) or <code>.claude/skills/</code> (one project):</p>
+      <div class="code-wrap"><code id="install-cmd">git clone https://github.com/ewhite-sstgp/adhd-design.git /tmp/adhd-design && cp -r /tmp/adhd-design/adhd-design ~/.claude/skills/</code><button class="copy-btn" type="button" data-copy="install-cmd">Copy</button></div>
+      <h3>Try it</h3>
+      <div class="code-wrap"><code id="try-design">Design a weekly meal-planning view using the adhd-design skill.</code><button class="copy-btn" type="button" data-copy="try-design">Copy</button></div>
+      <div class="code-wrap"><code id="try-review">Review this settings page for ADHD. Is it overwhelming?</code><button class="copy-btn" type="button" data-copy="try-review">Copy</button></div>
+    </section>
+
+    <footer>
+      <p>Built for someone I love, and open-sourced for everyone. Contributions, especially from people with ADHD, are welcome on <a href="https://github.com/ewhite-sstgp/adhd-design">GitHub</a>. You don't need a citation to <a href="https://github.com/ewhite-sstgp/adhd-design/issues/new?template=lived-experience.md">share what works for you</a>.</p>
+      <p>Code under MIT; written guidance under CC BY 4.0.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    });
+  </script>
+</body>
+</html>
