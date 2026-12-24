@@ -86,3 +86,20 @@ test('manual-tests.md has four scripts, and every step says what to expect', () 
     for (const step of steps) assert.match(step, /You should (see|hear|be able)/, step);
   }
 });
+
+const REFERENCES = ['criteria-map', 'forms', 'manual-tests', 'scanners', 'sources', 'structure-media', 'visual', 'widgets'];
+
+test('SKILL.md: frontmatter, length, references and report headings', () => {
+  const text = read(path.join(SKILL, 'SKILL.md'));
+  const [, frontmatter] = text.match(/^---\n([\s\S]*?)\n---\n/);
+  const fields = Object.fromEntries(frontmatter.split('\n').map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]));
+  assert.deepEqual(Object.keys(fields), ['name', 'description']);
+  assert.equal(fields.name, 'wcag-design');
+  assert.ok(fields.description.length <= 1024, `${fields.description.length} characters`);
+  assert.doesNotMatch(fields.description, /: /, 'a colon and space would break the YAML');
+  assert.ok(text.split('\n').length <= 150);
+  for (const name of REFERENCES) assert.ok(text.includes(`references/${name}.md`), name);
+  for (const heading of ['### Fixed and re-checked', '### Changed, not verified', '### Needs a person']) assert.ok(text.includes(heading), heading);
+  assert.ok(text.includes('| Sev | Where | Problem | Fix | Criterion · Found by |'));
+  assert.deepEqual(fs.readdirSync(REFS).sort(), REFERENCES.map((name) => `${name}.md`));
+});
