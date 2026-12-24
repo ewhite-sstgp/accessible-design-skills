@@ -42,14 +42,17 @@ for (const lang of ['html', 'jsx']) {
       await press('Tab');
       assert.equal((await state()).outside, false, 'Tab reached the page behind');
     }
+    // The browser queues the close event, so wait for it rather than for a fixed time.
+    await page.evaluate(() => {
+      window.closed = false;
+      document.querySelector('dialog').addEventListener('close', () => setTimeout(() => { window.closed = true; }));
+    });
     await press('Escape');
     assert.equal((await state()).open, false);
     assert.equal(await active(page), opener, 'focus returns to the opener');
-    // The close event is queued, so let it run. No person presses Enter within the same few milliseconds.
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await page.waitForFunction(() => window.closed);
     await press('Enter');
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    assert.equal((await state()).open, true, 'opens a second time');
+    await page.waitForFunction(() => document.querySelector('dialog').open); // opens a second time
   });
 }
 
