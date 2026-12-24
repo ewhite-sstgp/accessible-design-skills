@@ -7,6 +7,7 @@ import { REFS, read, parseCriteriaMap, extractExamples, pageFor, withPages, scan
 const EXPECTED = {
   'structure-media.md': ['image-alt', 'icon-link', 'headings-landmarks', 'skip-link', 'data-table', 'video-captions'],
   'forms.md': ['label-hint', 'error-message', 'error-message:jsx', 'error-summary', 'autocomplete', 'login-paste', 'radio-group'],
+  'widgets.md': ['real-button', 'dialog', 'dialog:jsx', 'disclosure-menu', 'tabs', 'combobox', 'toast', 'reorder', 'tooltip'],
   'visual.md': ['contrast-token', 'focus-visible', 'sticky-header', 'target-size', 'reflow', 'text-spacing', 'reduced-motion', 'color-not-alone'],
 };
 const key = (e) => (e.lang === 'jsx' ? `${e.id}:jsx` : e.id);
