@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-contrast-token
+expected_outcome: |
+  One token value changed in the source, dark theme untouched.
+context:
+  scaffold_script: place-files.sh

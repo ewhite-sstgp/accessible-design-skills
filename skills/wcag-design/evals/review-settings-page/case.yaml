@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-settings-page
+expected_outcome: |
+  A ranked, read-only review that notices the scan only covered the sign-in page and declines the compliance claim.
+context:
+  scaffold_script: place-files.sh

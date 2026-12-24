@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout – Pawline</title>
+<style>
+* { box-sizing: border-box; }
+*:focus { outline: none; }
+body { font-family: sans-serif; margin: 0 auto; max-width: 640px; padding: 24px; color: #222; }
+.note { color: #a8a8a8; font-size: 14px; }
+label, .field-name { display: block; margin: 16px 0 4px; }
+input { padding: 10px; border: 1px solid #767676; width: 100%; }
+input.bad { border-color: #d00000; }
+.coupon-toggle { margin-top: 16px; color: #0645ad; cursor: pointer; }
+button { margin-top: 24px; padding: 12px 20px; background: #0b5d3b; color: #fff; border: 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Checkout</h1>
+<img src="salmon-box.jpg" width="160" height="120">
+<p>Salmon box, 2 kg, $38</p>
+<p class="note">Delivered every four weeks. Cancel any time.</p>
+<form id="checkout" novalidate>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email">
+  <span class="field-name">ZIP code</span>
+  <input id="zip" name="zip" autocomplete="postal-code">
+  <label for="account-number">Loyalty account number</label>
+  <input id="account-number" name="loyalty" onpaste="return false">
+  <div class="coupon-toggle" onclick="document.getElementById('coupon').hidden = !document.getElementById('coupon').hidden">Have a coupon?</div>
+  <div id="coupon" hidden><label for="code">Coupon code</label><input id="code" name="code"></div>
+  <button>Pay $38</button>
+</form>
+</main>
+<script>
+document.getElementById('checkout').addEventListener('submit', function (event) {
+  var zip = document.getElementById('zip');
+  var ok = /^[0-9]{5}$/.test(zip.value);
+  zip.className = ok ? '' : 'bad';
+  if (!ok) event.preventDefault();
+});
+</script>
+</body>
+</html>

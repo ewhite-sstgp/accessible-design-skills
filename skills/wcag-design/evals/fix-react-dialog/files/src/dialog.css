@@ -1,0 +1,4 @@
+.overlay { position: fixed; inset: 0; background: rgb(0 0 0 / 50%); display: grid; place-items: center; }
+.dialog { position: relative; background: #fff; padding: 24px; max-width: 420px; }
+.dialog-title { font-size: 1.25rem; font-weight: 700; }
+.dialog-x { position: absolute; top: 12px; right: 12px; cursor: pointer; }

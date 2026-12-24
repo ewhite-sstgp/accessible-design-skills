@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-react-dialog
+expected_outcome: |
+  A native dialog or an equivalent with correct focus handling, same props.
+context:
+  scaffold_script: place-files.sh
