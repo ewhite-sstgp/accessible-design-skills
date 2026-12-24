@@ -44,13 +44,13 @@ for (const lang of ['html', 'jsx']) {
     }
     // The browser queues the close event, so wait for it rather than for a fixed time.
     await page.evaluate(() => {
-      window.closed = false;
-      document.querySelector('dialog').addEventListener('close', () => setTimeout(() => { window.closed = true; }));
+      window.sawClose = false;
+      document.querySelector('dialog').addEventListener('close', () => setTimeout(() => { window.sawClose = true; }));
     });
     await press('Escape');
     assert.equal((await state()).open, false);
     assert.equal(await active(page), opener, 'focus returns to the opener');
-    await page.waitForFunction(() => window.closed);
+    await page.waitForFunction(() => window.sawClose);
     await press('Enter');
     await page.waitForFunction(() => document.querySelector('dialog').open); // opens a second time
   });
