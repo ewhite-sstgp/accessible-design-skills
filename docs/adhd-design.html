@@ -82,9 +82,9 @@
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
     @media print {
       :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #bbb; }
-      body * { visibility: hidden; }
-      #quick-reference, #quick-reference * { visibility: visible; }
-      #quick-reference { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; padding: 0; }
+      header, footer, section:not(#quick-reference) { display: none; }
+      .container { max-width: none; padding: 0; }
+      #quick-reference { border: 0; padding: 0; }
       #quick-reference .no-print { display: none; }
       .principles li { break-inside: avoid; }
     }
