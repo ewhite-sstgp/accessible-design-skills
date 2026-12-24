@@ -35,6 +35,7 @@
     h2 { font-size: 1.35rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
     p { margin: 0 0 1rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .card + .card { margin-top: 1rem; }
     .card h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
     .card p { color: var(--muted); margin: 0 0 1.25rem; }
     footer { padding-top: 2rem; color: var(--muted); font-size: 0.9rem; }
@@ -51,13 +52,21 @@
 
     <main>
       <section>
-        <h2>Skills</h2>
+        <h2>Which one do you need?</h2>
         <div class="card">
           <h3>adhd-design</h3>
-          <p>Designs and reviews interfaces with ADHD in mind: less on screen, one clear next step, plain words, visible time and calm reminders. Every rule has an evidence grade.</p>
+          <p>Does it feel overwhelming? Start here. It designs and reviews interfaces with ADHD in mind: less on screen, one clear next step, plain words, visible time and calm reminders. Every rule has an evidence grade.</p>
           <div class="actions">
             <a class="btn btn-primary" href="adhd-design.html">See the adhd-design guide</a>
-            <a class="btn btn-quiet" href="https://github.com/ewhite-sstgp/accessible-design-skills/releases/latest/download/adhd-design.zip">Download the skill (.zip)</a>
+            <a class="btn btn-quiet" href="https://github.com/ewhite-sstgp/accessible-design-skills/releases/latest/download/adhd-design.zip">Download adhd-design (.zip)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>wcag-design</h3>
+          <p>Failing an accessibility scan or audit? Start here. It fixes the code against WCAG 2.2 AA, checks the fix, and lists what a person still has to test.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="wcag-design.html">See the wcag-design guide</a>
+            <a class="btn btn-quiet" href="https://github.com/ewhite-sstgp/accessible-design-skills/releases/latest/download/wcag-design.zip">Download wcag-design (.zip)</a>
           </div>
         </div>
       </section>

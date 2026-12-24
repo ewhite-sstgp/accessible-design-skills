@@ -5,7 +5,7 @@ Thank you. Every contribution here is about making interfaces kinder, so we try 
 ## The quickest way to help
 **Tell us what works for you.** Open a ["Share what works for you"](../../issues/new?template=lived-experience.md) issue. No citations, no formatting, and short is fine. Lived experience becomes Grade C guidance and tells us what to research next.
 
-## Suggest a change to the guidance
+## Suggest a change to adhd-design
 Open a pull request that edits the right file in `skills/adhd-design/references/`:
 
 | You want to… | Edit |
@@ -35,3 +35,27 @@ When in doubt, propose the lower grade. Saying the evidence is thin is always we
 
 ## Testing a change
 The `skills/adhd-design/evals/` folder holds test cases. With Claude Code you can run them from that folder with `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. These are real, billed model runs, so they're optional for small text changes.
+
+## Suggest a change to wcag-design
+Edit the right file in `skills/wcag-design/references/`:
+
+| You want to change… | Edit |
+|---|---|
+| Structure, links, images, tables or media | `structure-media.md` |
+| Labels, errors, autofill or sign-in | `forms.md` |
+| Dialogs, menus, tabs and other interactive parts | `widgets.md` |
+| Contrast, focus, size, zoom or motion | `visual.md` |
+| How a scanner is run or read | `scanners.md` |
+| Steps for a person | `manual-tests.md` |
+
+Cite the WCAG criterion number, and link to W3C if you're changing what it means.
+
+**Code examples are tested.** Put a marker on the line above each code block:
+- `<!-- example: my-id broken axe=link-name -->`: axe must report exactly that rule.
+- `<!-- example: my-id broken axe=none -->`: axe must report nothing, which shows that scans miss it.
+- `<!-- example: my-id fixed -->`: axe must find no A or AA problems.
+
+Add the id to the list in `tests/examples.test.mjs`. If people operate it, add a keyboard test in `tests/keyboard.test.mjs`. Then run this (it needs Node and Chrome, and takes about half a minute):
+```bash
+cd tests && npm ci && npm test
+```

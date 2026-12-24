@@ -1,6 +1,6 @@
 # wcag-design: accessibility fixes, checked
 
-A [Claude skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for developers with a failing page, component or scan report. Claude fixes the code to WCAG 2.2 A and AA, re-checks it, and tells you what a person still has to test. It's part of [accessible-design-skills](../../README.md).
+A [Claude skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for developers with a failing page, component or scan report. Claude fixes the code against WCAG 2.2 A and AA, re-checks it, and tells you what a person still has to test. It's part of [accessible-design-skills](../../README.md).
 
 **Landing page and printable keyboard check:** https://ewhite-sstgp.github.io/accessible-design-skills/wcag-design.html
 
