@@ -14,6 +14,10 @@ Cite the criterion number in findings, and link here when someone wants the deta
 - [Pa11y](https://github.com/pa11y/pa11y)
 - [WAVE](https://wave.webaim.org/help)
 
+## Manual testing
+- [NVDA keyboard shortcuts](https://webaim.org/resources/shortcuts/nvda) and [VoiceOver guide](https://webaim.org/articles/voiceover/), WebAIM
+- [NVDA download](https://www.nvaccess.org/download/)
+
 ## Understanding each criterion
 - 1.1.1 (A) [Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)
 - 1.2.1 (A) [Audio-only and Video-only (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded)

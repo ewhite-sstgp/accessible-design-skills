@@ -64,3 +64,25 @@ test('no compliance claims', () => {
     }
   }
 });
+
+const COMMANDS = [
+  'npx -y lighthouse <url> --only-categories=accessibility --output=json --output-path=<file> --chrome-flags=--headless=new --quiet',
+  'npx -y pa11y --reporter json --runner axe --runner htmlcs <url>',
+];
+
+test('scanners.md covers all four scanners and gives the tested commands', () => {
+  const text = read(path.join(REFS, 'scanners.md'));
+  for (const name of ['axe', 'Lighthouse', 'Pa11y', 'WAVE']) assert.match(text, new RegExp(`^\\| \\*\\*${name}`, 'm'), name);
+  for (const command of COMMANDS) assert.ok(text.includes(command), command);
+});
+
+test('manual-tests.md has four scripts, and every step says what to expect', () => {
+  const scripts = read(path.join(REFS, 'manual-tests.md')).split(/^## /m).slice(1);
+  for (const name of ['Keyboard', 'Zoom and text spacing', 'NVDA on Windows', 'VoiceOver on Mac']) {
+    const script = scripts.find((s) => s.startsWith(name));
+    assert.ok(script, name);
+    const steps = script.split('\n').filter((line) => /^\d+\. /.test(line));
+    assert.ok(steps.length >= 5, `${name} has steps`);
+    for (const step of steps) assert.match(step, /You should (see|hear|be able)/, step);
+  }
+});
