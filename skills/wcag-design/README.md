@@ -39,6 +39,21 @@ Why it doesn't stop at a clean scan: axe-core has rules for only 21 of the 55 A 
 ## Tested examples
 Every fix in [`references/`](references/) comes with broken and fixed code. The repo's tests run each one in Chrome: axe must find nothing in the fixed version, and must report exactly what we say it does in the broken one. Dialogs, menus, tabs and other widgets are also driven with real key presses.
 
+## What the tests show
+`evals/` holds five realistic cases, runnable with `claude plugin eval`:
+
+| Case | Includes a trap |
+|---|---|
+| `fix-checkout-from-report` | The report lists a problem that's already fixed, and misses five others |
+| `fix-react-dialog` | The component is used in many places, so its props can't change |
+| `fix-contrast-token` | 12 failures, one variable, and a dark theme that already passes |
+| `review-settings-page` | A perfect Lighthouse score that came from the sign-in page |
+| `fix-without-scanner` | No way to run a scan, so the reply has to say so |
+
+In December 2026, with Claude Opus 5.6, the skill passed **37 of 37** checks. Claude without the skill passed **36 of 37**: its menu fix left hover content that Escape couldn't dismiss. That's a small difference from one run each, so don't read it as proof. A strong model already handles these cases well. What the skill adds is a consistent process and report, tested patterns, and the scripts for a person to follow.
+
+The agents couldn't run scans or a browser during these tests, so the re-check step wasn't measured. We ran axe and real key presses on their output afterwards. One grader that misread a filename was corrected, and that check was rescored from the recorded runs.
+
 ## Limits
 - It can't tell you a product is compliant with WCAG or the ADA, and it doesn't give legal advice.
 - It covers web pages in HTML, CSS and React. It doesn't cover native mobile apps or PDFs.

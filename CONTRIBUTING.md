@@ -59,3 +59,5 @@ Add the id to the list in `tests/examples.test.mjs`. If people operate it, add a
 ```bash
 cd tests && npm ci && npm test
 ```
+
+The skill's test cases are in `skills/wcag-design/evals/`. Run them from `skills/wcag-design` with `claude plugin eval . --allow-tools Write,Edit --scaffold --runs 1`. These are real, billed model runs. On macOS or Linux with a sandbox you can add `Bash` to the allowed tools, so Claude can scan its own fixes. Point graders at the finished file or the last message, not at `trace`: a judge sees only the start and end of a long trace.
