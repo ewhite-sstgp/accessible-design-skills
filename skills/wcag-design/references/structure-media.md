@@ -1,6 +1,6 @@
 # Structure, links, images and media
 
-Open this for page structure, headings, links, images, tables, audio, video and page language. Each fix shows how to spot the problem, broken and fixed code, and how to confirm it. "Scan: silent" means axe reports nothing, so only reading the code or trying the page finds it.
+Open this for page structure, headings, links, images, tables, audio, video and page language. Each fix shows how to spot the problem, broken and fixed code, and how to confirm it. "Scan: silent" means axe reports no A or AA failure. Its best-practice rules may still say something. Either way, only reading the code or trying the page finds the real problem.
 
 ## Contents
 1. Images · 2. Links with no name · 3. Headings and landmarks · 4. Skip link · 5. Data tables · 6. Video and audio · 7. Short fixes
@@ -44,7 +44,7 @@ Hidden text gets translated with the page. `aria-label` works too, but translati
 **Confirm it:** read each link's text alone, then with its sentence, list item or table cell. The purpose is clear.
 
 ## 3. Headings and landmarks (1.3.1, 2.4.6)
-**Spot it:** styled `<div>`s acting as headings, headings picked for their size, no `<main>`. **Scan: silent.**
+**Spot it:** styled `<div>`s acting as headings, headings picked for their size, no `<main>`. **Scan: silent** on the fake headings. Best-practice rules may report a missing `<main>` or `<h1>`.
 <!-- example: headings-landmarks broken axe=none -->
 ```html
 <div class="nav"><a href="/orders">Orders</a></div>
@@ -85,7 +85,7 @@ Keep the class names so the look doesn't change. Lists that look like lists shou
 **Confirm it:** load the page, press Tab, then Enter, then Tab. Focus lands inside the content.
 
 ## 5. Data tables (1.3.1)
-**Spot it:** header cells made with `<td>` and bold text. **Scan: silent.**
+**Spot it:** header cells made with `<td>` and bold text. **Scan: silent** in axe by default. Lighthouse checks larger tables (`td-has-header`).
 <!-- example: data-table broken axe=none -->
 ```html
 <table>
@@ -118,6 +118,8 @@ Don't use tables for layout. CSS such as `display: block` on table parts can rem
 </video>
 <p><a href="setup-transcript.html">Transcript: setting up your account, with descriptions of what's on screen</a></p>
 ```
+This example still needs audio description if the picture shows something the soundtrack doesn't say (1.2.5).
+
 | Content | Needed for A and AA |
 |---|---|
 | Recorded audio only | Transcript (1.2.1) |

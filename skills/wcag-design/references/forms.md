@@ -1,6 +1,6 @@
 # Forms, errors and sign-in
 
-Open this for labels, instructions, validation, autofill, sign-in, time limits and confirmations. "Scan: silent" means axe reports nothing.
+Open this for labels, instructions, validation, autofill, sign-in, time limits and confirmations. "Scan: silent" means axe reports no A or AA failure. Its best-practice rules may still say something.
 
 ## Contents
 1. Labels and hints · 2. Error on a field · 3. Error summary · 4. Autofill · 5. Sign-in · 6. Groups of options · 7. Short fixes
@@ -9,14 +9,14 @@ Open this for labels, instructions, validation, autofill, sign-in, time limits a
 **Spot it:** text beside a field that isn't connected to it, or a placeholder used as the only label. axe accepts a placeholder as a name, but it disappears as soon as someone types.
 <!-- example: label-hint broken axe=label -->
 ```html
-<span>Date of birth</span>
-<input name="dob">
+<span>Phone number</span>
+<input name="phone">
 ```
 <!-- example: label-hint fixed -->
 ```html
-<label for="dob">Date of birth</label>
-<p id="dob-hint">For example, 27 3 1990</p>
-<input id="dob" name="dob" autocomplete="bday" aria-describedby="dob-hint">
+<label for="phone">Phone number</label>
+<p id="phone-hint">We'll only call about a delivery</p>
+<input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint">
 ```
 Mark required fields in words, "(required)", as well as with the `required` attribute. If you keep a visible label, don't add an `aria-label` that says something different (2.5.3).
 

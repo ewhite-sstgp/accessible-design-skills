@@ -34,11 +34,11 @@ Free from nvaccess.org. The NVDA key is Insert unless you changed it. Use Chrome
 
 ## VoiceOver on Mac (about 10 minutes)
 Use Safari, with the Tab setting from the keyboard test. "VO" means Control+Option held together.
-1. Press Command+F5 to start. You should hear "VoiceOver on".
+1. Press Command+F5 to start. On many laptops it's Fn+Command+F5, or three quick presses of Touch ID while holding Command. You should hear "VoiceOver on".
 2. Press VO+U, then the left and right arrows, to open the rotor's lists. You should be able to follow the page from its headings and links.
 3. Press Escape, then VO+Right Arrow repeatedly. You should hear the content in an order that makes sense, with useful image descriptions.
 4. Press Tab through a form. You should hear each field's label and any hint.
 5. Submit it with a mistake. You should hear which field is wrong and how to fix it.
 6. Use whatever changed, pressing VO+Space to activate it. You should hear its name, what it is and its state.
 7. Do something that shows a message, such as Save. You should hear the message without moving to it.
-8. Press Command+F5 to stop. You should hear "VoiceOver off".
+8. Press the same keys to stop. You should hear "VoiceOver off".

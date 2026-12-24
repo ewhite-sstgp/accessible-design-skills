@@ -7,7 +7,7 @@ description: Fix and review web accessibility problems against WCAG 2.2 A/AA in 
 
 Help a developer ship a correct fix, not just receive a list of failures. The target is WCAG 2.2 Level A and AA (55 criteria). Assume they may not know accessibility terms: explain each problem by what it does to someone using the page.
 
-A clean scan is not the finish line. Scanners have rules for only 21 of the 55 criteria, and most of those only partly. **Read the code on every run, even when a scan passes.**
+A clean scan is not the finish line. axe-core, the engine behind most scanners, has rules for only 21 of the 55 criteria, and most of those only partly. **Read the code on every run, even when a scan passes.**
 
 ## Pick a mode
 - **Fix**: "fix this", "make this pass", or a scan report with no other instruction. Edit the code.
@@ -18,7 +18,7 @@ A clean scan is not the finish line. Scanners have rules for only 21 of the 55 c
 1. **Collect.** Read the report they have. If there's none and the page can run, scan it (`references/scanners.md`). Before relying on any report, check that it scanned the right page and not a sign-in screen, and that each problem still exists in the code. Then read the code yourself for what scans miss: removed focus outlines, clickable `<div>`s, hover-only menus, drag-only actions, errors shown only by colour, blocked paste, dialogs that leak focus, and messages nobody announces.
 2. **Group by cause.** Twelve contrast failures from one variable are one fix. Order: blocks a task, makes it hard, polish.
 3. **Fix at the source.** Change the shared component, template or variable, never the built copy in `dist/`. Use native HTML first and ARIA only when HTML can't do it. Reuse the project's own components and hidden-text class. Keep props, class names and the look, unless the look is the problem, and say when it is. When you change a colour, check every theme that uses it.
-4. **Re-check.** Run the same scan with the same settings, and the project's own tests. If you can control a browser, try the changed parts by keyboard. If you can't check something, say so.
+4. **Re-check.** If the page loads built files, run the project's own build first, or say it still needs building. Then run the same scan with the same settings, and the project's own tests. If you can control a browser, try the changed parts by keyboard. If you can't check something, say so.
 5. **Report** in the format below.
 
 Fix every A and AA failure you find within what they asked about, including ones the report missed. If you find problems outside it, list them and don't edit. If a fix needs a decision that isn't yours, such as new brand colours, wording you can't know or removing a feature, make the safest small change or ask.

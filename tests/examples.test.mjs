@@ -122,6 +122,8 @@ test('contrast-token: the fixed example also passes in dark mode', async () => {
   const [ids] = await withPages(['fixed'], async (page, kind) => {
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await open(page, find('contrast-token', kind));
+    // Ordinary text must survive the theme too, not only the text that was fixed.
+    await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<h2>Heading</h2><p>Body text</p>'));
     return (await scan(page)).map((v) => v.id);
   });
   assert.deepEqual(ids, []);

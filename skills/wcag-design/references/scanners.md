@@ -26,8 +26,10 @@ npx -y lighthouse <url> --only-categories=accessibility --output=json --output-p
 ```
 Pa11y also accepts a file path.
 ```bash
-npx -y pa11y --reporter json --runner axe --runner htmlcs <url>
+npx -y pa11y --reporter json --runner axe --runner htmlcs --include-warnings --include-notices --level-cap-when-needs-review warning <url>
 ```
+The extra flags matter. Pa11y hides warnings and notices by default, and some real failures are among them, such as blocked zoom. It also reports axe's "needs review" results as errors unless you cap them.
+
 | You see | It means |
 |---|---|
 | Pa11y exits with code 2 | It found problems. It didn't crash. Code 1 is a crash |
@@ -42,7 +44,7 @@ Scan the state that has the problem. An open dialog, an error message or dark mo
 |---|---|---|---|
 | **axe** | `violations[]`. `incomplete[]` needs review. The command line saves a list, one entry per page | `nodes[].target`, `nodes[].html`, with the reason in `failureSummary` | Tags such as `wcag143` mean 1.4.3. `best-practice` isn't a WCAG failure |
 | **Lighthouse** | `audits` with `score: 0`. `scoreDisplayMode: "manual"` needs a person, `"notApplicable"` didn't apply | `details.items[].node.selector` and `.snippet` | Not listed. Audit ids are axe rule names: match them to the topic files |
-| **Pa11y** | Entries with `type: "error"`. Warnings and notices only with extra flags | `selector`, `context` | In `code` for `htmlcs` results. For `axe` results, `code` is the axe rule name |
+| **Pa11y** | Every entry is a candidate. `type` shows the tool's severity, not whether WCAG fails. Many `htmlcs` warnings and notices are only prompts to check something, and `axe` entries can be best practice | `selector`, `context` | In `code` for `htmlcs` results. For `axe` results, `code` is the axe rule name |
 | **WAVE** | Red icons: Errors and Contrast Errors. Alerts need review | Shown on the page and in its Details list | In each icon's reference panel |
 
 The Lighthouse score is a weighted average of the checks that ran. A page can score over 80 with no visible keyboard focus. Don't report the score as progress towards WCAG. Heading order, one main landmark and similar are often best practice, not A or AA failures: fix them, but label them correctly.

@@ -1,6 +1,6 @@
 # Colour, focus, size, zoom and motion
 
-Open this for contrast, focus styles, target size, zoom, text spacing, orientation and animation. "Scan: silent" means axe reports nothing.
+Open this for contrast, focus styles, target size, zoom, text spacing, orientation and animation. "Scan: silent" means axe reports no A or AA failure. Its best-practice rules may still say something.
 
 ## Contents
 1. Contrast · 2. Colour alone · 3. Visible focus · 4. Focus hidden behind sticky bars · 5. Target size · 6. Reflow and zoom · 7. Text spacing · 8. Motion · 9. Short fixes
@@ -26,9 +26,9 @@ Open this for contrast, focus styles, target size, zoom, text spacing, orientati
 <!-- example: contrast-token fixed -->
 ```html
 <style>
-  :root { --surface: #fff; --text-muted: #595959; }
-  @media (prefers-color-scheme: dark) { :root { --surface: #1a1a1a; --text-muted: #b8b8b8; } }
-  body { background: var(--surface); }
+  :root { --surface: #fff; --text: #1a1a1a; --text-muted: #595959; }
+  @media (prefers-color-scheme: dark) { :root { --surface: #1a1a1a; --text: #f2f2f2; --text-muted: #b8b8b8; } }
+  body { background: var(--surface); color: var(--text); }
   .hint, .meta { color: var(--text-muted); }
 </style>
 <p class="hint">We'll only use this for delivery updates.</p>
@@ -36,7 +36,7 @@ Open this for contrast, focus styles, target size, zoom, text spacing, orientati
 ```
 1. Find every place the variable is set: light, dark, high contrast, brand themes.
 2. Work out the ratio against **each** background it sits on, including hover and selected states.
-3. Change only the values that fail. A darker grey that fixes light mode can break dark mode.
+3. Change only the values that fail. A darker grey that fixes light mode can break dark mode. If you set a background, set the text colour with it.
 4. Edit the source file, not the built copy in `dist/` or `build/`.
 5. Keep the hue. Move lightness just far enough to pass with a little to spare.
 
@@ -116,7 +116,7 @@ Use `scroll-padding-bottom` for bars at the bottom. The criterion fails only whe
 **Confirm it:** Tab to the end, then Shift+Tab all the way back.
 
 ## 5. Target size (2.5.8)
-**Spot it:** small icon buttons side by side. axe has a rule, but it's off unless you turn it on.
+**Spot it:** small icon buttons side by side. axe has a rule, off by default. Lighthouse turns it on.
 <!-- example: target-size broken axe=target-size -->
 ```html
 <style>.icon { width: 16px; height: 16px; padding: 0; border: 0; }</style>
@@ -189,7 +189,7 @@ Use `max-width`, `flex-wrap`, and grids such as `repeat(auto-fit, minmax(min(100
   });
 </script>
 ```
-Anything that starts by itself, lasts over 5 seconds and sits beside other content needs a pause, stop or hide control. Honouring `prefers-reduced-motion` is good practice but doesn't replace the control. Removing the motion solves both.
+Moving, blinking or scrolling content that starts by itself, lasts over 5 seconds and sits beside other content needs a pause, stop or hide control. Content that updates itself, such as a live ticker, needs one however short it is, or a way to set how often it updates. Honouring `prefers-reduced-motion` is good practice but doesn't replace the control. Removing the motion solves both.
 
 Nothing may flash more than three times in a second (2.3.1). Treat this as urgent: it can cause seizures.
 

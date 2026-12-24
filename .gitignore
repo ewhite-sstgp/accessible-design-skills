@@ -1,4 +1,4 @@
 adhd-design-workspace/
-dist/
+/dist/
 node_modules/
 skills/*/evals/results/

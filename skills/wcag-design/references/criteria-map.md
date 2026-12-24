@@ -4,7 +4,7 @@ Use this to look up a criterion, and to work out what's left after a scan. It li
 
 **How to read it**
 - **Topic:** the reference file with the fixes, such as `forms.md`.
-- **Scan:** `partial` means axe-core has at least one regular rule for part of it. `none` means it has none. Nothing is marked "full": no scan can prove a criterion is met. Only 21 of the 55 are `partial`. Lighthouse runs some of axe's rules, not all. Target size (2.5.8) is off in axe unless you turn it on.
+- **Scan:** `partial` means axe-core has at least one regular rule for part of it. `none` means it has none. Nothing is marked "full": no scan can prove a criterion is met. Only 21 of the 55 are `partial`. Lighthouse runs some of axe's rules, not all. Target size (2.5.8) is off by default in axe, but Lighthouse turns it on.
 - **In code:** whether reading the source can find failures. `yes` means usually, `partial` means some of them, `no` means you need the live product or its content.
 - **A person checks:** what's true when it passes. Use these lines for "Needs a person". Steps are in `manual-tests.md`.
 

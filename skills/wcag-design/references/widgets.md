@@ -1,6 +1,6 @@
 # Interactive components
 
-Open this for anything people click, open, drag or operate: buttons, dialogs, menus, tabs, comboboxes, messages, reordering and tooltips. Every fixed example here has been driven with real key presses. "Scan: silent" means axe reports nothing.
+Open this for anything people click, open, drag or operate: buttons, dialogs, menus, tabs, comboboxes, messages, reordering and tooltips. Every fixed example here has been driven with real key presses. "Scan: silent" means axe reports no A or AA failure. Its best-practice rules may still say something.
 
 ## Contents
 1. Native element first · 2. Buttons · 3. Dialogs · 4. Menus · 5. Tabs · 6. Comboboxes · 7. Messages · 8. Dragging · 9. Tooltips · 10. Short fixes
@@ -68,7 +68,7 @@ Reset the look with CSS (`font: inherit; border: 0; background: none`) if the de
   });
 </script>
 ```
-`showModal()` moves focus in, makes the page behind unreachable, closes on Escape and returns focus to the opener. The `open` attribute and `show()` do none of that.
+`showModal()` moves focus in, makes the page behind unreachable, closes on Escape and returns focus to the opener. The `open` attribute does none of that. `show()` moves focus, but leaves the page behind reachable and ignores Escape.
 
 In React, keep the component's props and drive the native element:
 <!-- example: dialog broken axe=none -->
@@ -103,10 +103,10 @@ function Dialog({ open, onClose, title, children }) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog ref={ref} aria-labelledby={titleId} onClose={onClose}>
+    <dialog ref={ref} aria-labelledby={titleId} onClose={() => { if (open) onClose(); }}>
       <h2 id={titleId}>{title}</h2>
       {children}
-      <button type="button" onClick={onClose}>Close</button>
+      <button type="button" onClick={() => ref.current.close()}>Close</button>
     </dialog>
   );
 }
@@ -121,7 +121,7 @@ export default function Example() {
   );
 }
 ```
-Keep the dialog mounted and let `open` drive it. Removing it from the page while open loses focus. If the opener disappears (a deleted row, say), move focus to the nearest heading or the next item.
+Every way out goes through the native `close` event, so `onClose` runs once: on Escape, on Close, and not at all when the parent closed it. Keep the dialog mounted and let `open` drive it. Removing it from the page while open loses focus. If the opener disappears (a deleted row, say), move focus to the nearest heading or the next item.
 
 **Confirm it:** open it by keyboard, Tab round, press Escape. Focus is back on the button that opened it.
 
@@ -214,6 +214,9 @@ Site navigation is a list of links behind a button. Don't add `role="menu"`: it 
 ```
 <!-- example: combobox fixed -->
 ```html
+<style>
+  [role=option][aria-selected=true] { background: #0b57d0; color: #fff; outline: 2px solid transparent; }
+</style>
 <label for="flavour">Flavour</label>
 <input id="flavour" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="flavour-list">
 <ul id="flavour-list" role="listbox" aria-label="Flavours" hidden></ul>
@@ -271,7 +274,7 @@ Site navigation is a list of links behind a button. Don't add `role="menu"`: it 
   });
 </script>
 ```
-Focus stays in the field, and `aria-activedescendant` points at the highlighted option. Give the highlight a visible style too.
+Focus stays in the field, and `aria-activedescendant` points at the highlighted option. The highlight must be visible (2.4.7): people using a keyboard need to see what Enter will choose. The transparent outline appears in Windows high contrast mode, where background colours are dropped.
 
 **Confirm it:** type, press Down twice, then Enter. A screen reader reads the number of results and each option.
 
@@ -339,10 +342,17 @@ Focus stays in the field, and `aria-activedescendant` points at the highlighted 
 Don't set `disabled` on "Move up" when an item reaches the top. That throws away keyboard focus.
 
 ## 9. Tooltips (1.4.13, 4.1.2)
-**Spot it:** text shown only on hover, or in a `title` attribute, which keyboard and touch users never see. **Scan: silent.** First ask whether the text could simply stay visible.
+**Spot it:** text shown only with `:hover`, so keyboard users never see it (2.1.1), or a tip that Escape can't dismiss. **Scan: silent.** The `title` attribute is exempt from 1.4.13 because the browser controls it. It's still a poor choice, since keyboard and touch users can't see it: suggest a change, but don't report it as a 1.4.13 failure. First ask whether the text could simply stay visible.
 <!-- example: tooltip broken axe=none -->
 ```html
-<button type="button" title="We'll charge your card on the 1st">Renew</button>
+<style>
+  .tip { display: none; }
+  .tip-wrap:hover .tip { display: block; }
+</style>
+<div class="tip-wrap">
+  <button type="button">Renew</button>
+  <div class="tip">We'll charge your card on the 1st</div>
+</div>
 ```
 <!-- example: tooltip fixed -->
 ```html

@@ -56,6 +56,29 @@ for (const lang of ['html', 'jsx']) {
   });
 }
 
+test('dialog (jsx) calls onClose exactly once, however it is closed', async () => {
+  const example = examples.find((e) => e.id === 'dialog' && e.lang === 'jsx');
+  const code = example.code
+    .replace('onClose={() => setOpen(false)}', 'onClose={() => { window.closes = (window.closes ?? 0) + 1; setOpen(false); }}')
+    .replace("<p>You won't be charged.</p>", '<button id="parent" onClick={() => setOpen(false)}>Done</button>');
+  const routes = {
+    escape: (page) => page.keyboard.press('Escape'),
+    button: (page) => page.evaluate(() => [...document.querySelectorAll('dialog button')].find((b) => b.textContent === 'Close').click()),
+    parent: (page) => page.click('#parent'),
+  };
+  const counts = await withPages(Object.values(routes), async (page, close) => {
+    await page.setContent(await pageFor({ ...example, code }), { waitUntil: 'load' });
+    await page.click('main > button');
+    await page.waitForFunction(() => document.querySelector('dialog').open);
+    await close(page);
+    await page.waitForFunction(() => !document.querySelector('dialog').open);
+    await new Promise((resolve) => setTimeout(resolve, 200)); // time for a second, unwanted call
+    return page.evaluate(() => window.closes ?? 0);
+  });
+  // When the parent closes it, the parent already knows, so there is nothing to report.
+  assert.deepEqual(counts, [1, 1, 0]);
+});
+
 widget('disclosure-menu', 'html', async (page, press) => {
   const state = () => page.$eval('button[aria-expanded]', (b) => {
     const list = document.getElementById(b.getAttribute('aria-controls'));
@@ -111,6 +134,12 @@ widget('combobox', 'html', async (page, press) => {
   await press('ArrowDown');
   const first = await state();
   assert.ok(first.option && first.selected === 'true' && first.focused);
+  const looks = await page.$$eval('[role=option]', (options) => options.map((o) => {
+    const s = getComputedStyle(o);
+    return [o.getAttribute('aria-selected'), s.backgroundColor + s.color];
+  }));
+  const on = looks.find(([selected]) => selected === 'true');
+  assert.ok(looks.length > 1 && looks.every((l) => l === on || l[1] !== on[1]), 'the highlighted option looks different');
   await press('ArrowDown');
   const second = await state();
   assert.notEqual(second.option, first.option);
