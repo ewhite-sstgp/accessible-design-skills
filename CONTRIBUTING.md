@@ -6,7 +6,7 @@ Thank you. Every contribution here is about making interfaces kinder, so we try 
 **Tell us what works for you.** Open a ["Share what works for you"](../../issues/new?template=lived-experience.md) issue. No citations, no formatting, and short is fine. Lived experience becomes Grade C guidance and tells us what to research next.
 
 ## Suggest a change to the guidance
-Open a pull request that edits the right file in `adhd-design/references/`:
+Open a pull request that edits the right file in `skills/adhd-design/references/`:
 
 | You want to… | Edit |
 |---|---|
@@ -20,7 +20,7 @@ Open a pull request that edits the right file in `adhd-design/references/`:
 Keep `SKILL.md` short: it is loaded every time the skill runs. Detail belongs in `references/`.
 
 ## Cite a source and propose a grade
-Add the source to `adhd-design/references/sources.md` under its grade, with a link, then tag the rule with that grade:
+Add the source to `skills/adhd-design/references/sources.md` under its grade, with a link, then tag the rule with that grade:
 
 - **A**: research with people with ADHD. Meta-analyses are best; say if the study is small or only with children.
 - **B**: an accessibility standard (WCAG, W3C COGA) or well-established research that applies to ADHD but wasn't done with ADHD participants.
@@ -34,4 +34,4 @@ When in doubt, propose the lower grade. Saying the evidence is thin is always we
 - **People with ADHD know best.** Contributions from people with ADHD get extra weight in review.
 
 ## Testing a change
-The `adhd-design/evals/` folder holds test cases. With Claude Code you can run them from that folder with `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. These are real, billed model runs, so they're optional for small text changes.
+The `skills/adhd-design/evals/` folder holds test cases. With Claude Code you can run them from that folder with `claude plugin eval . --allow-tools Write,Edit,Bash --scaffold`. These are real, billed model runs, so they're optional for small text changes.
