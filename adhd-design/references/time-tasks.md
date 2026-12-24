@@ -29,6 +29,8 @@ People with ADHD judge durations less accurately (Zheng et al., 2022; Marx et al
 - Let people **split a task into subtasks**, and suggest a first step if they're stuck.
 - Show "what's next" prominently after each step; don't make them return to a list to work it out.
 - Celebrate completion briefly and quietly (a check, a short message). Skip loud confetti on every action.
+- **Show progress that can't be lost.** Prefer running totals ("23 sessions so far") or flexible weekly targets ("3 of 4 this week") to daily streaks. If a streak has to stay, build in grace days and never reset it to zero after one miss. *(C; emotional reactivity is A)*
+- Offer a one-tap way to reschedule or clear a backlog ("Move these to this week"), so coming back doesn't start with a wall of overdue items.
 
 ## 4. Starting a task — A (small studies) / C
 - Offer **if-then plans**: let people attach a trigger to a task ("When I finish lunch → review inbox", "At 9 am"). Implementation intentions improved inhibition and goal pursuit in children with ADHD (Gawrilow & Gollwitzer, 2008; Gawrilow et al., 2011).
@@ -41,6 +43,7 @@ Every notification costs attention. Notifications raised self-reported inattenti
 - **Batch** non-urgent updates into a digest at a time the person chooses.
 - **Quiet hours and focus modes**, respected by default; honour the OS's focus or do-not-disturb setting.
 - **Actionable reminders.** Make the reminder itself let people act ("Done", "Snooze 1 hour", "Tomorrow morning"), not just open the app.
+- **Link to the exact item.** Tapping a reminder opens the pending task at the step it refers to, not a dashboard. Say what is waiting and why it matters.
 - **Snooze to a specific time** ("after lunch", "tonight", "tomorrow 9 am"), not just "later".
 - **Persistent where it matters, not nagging.** One reminder that stays visible in the app (a pinned "due today" card) beats repeated pushes.
 - **No guilt.** "Your weekly review is ready" beats "You haven't checked in for 5 days!"

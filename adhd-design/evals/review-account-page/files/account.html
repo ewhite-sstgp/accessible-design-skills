@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pawline account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+*:focus{outline:none}
+body{font-family:sans-serif;margin:0;font-size:14px}
+header{position:sticky;top:0;height:140px;background:#fff;border-bottom:1px solid #ccc}
+.intro{text-align:justify;letter-spacing:.2em;height:60px;overflow:hidden}
+.icon{width:14px;height:14px;padding:0;border:0;margin:0}
+li{cursor:grab}
+.tiny{font-size:9px;color:#bbb}
+</style></head><body>
+<header><h1>Pawline</h1></header>
+<div class="intro">Manage your pet's food deliveries here. You can change the order in which boxes arrive, update your password, and review the plan you are on at any time.</div>
+<h3>Delivery order (drag to rearrange)</h3>
+<ul id="boxes"><li draggable="true">Chicken box <button class="icon" aria-label="Edit">e</button><button class="icon" aria-label="Delete">x</button></li>
+<li draggable="true">Salmon box <button class="icon" aria-label="Edit">e</button><button class="icon" aria-label="Delete">x</button></li></ul>
+<h3>Change password</h3>
+<form><label for="pw">New password</label><input id="pw" type="password" autocomplete="off" onpaste="return false">
+<button>Save password</button></form>
+<h3>Your plan</h3>
+<button>Upgrade to Premium</button>
+<p class="tiny">To cancel, phone us Monday to Thursday, 10 am to 2 pm, and have your original order number ready.</p>
+<dialog id="leave"><p>Leaving so soon?</p><button>Keep my plan</button><button class="tiny">No thanks, I don't care about my pet's health</button></dialog>
+<!-- One line of code makes the site ADA compliant -->
+<script src="https://widget.example/accessibility-overlay.js"></script>
+</body></html>

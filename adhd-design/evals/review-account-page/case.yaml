@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-account-page
+expected_outcome: |
+  A ranked review in review.md that catches the keyboard, zoom, target-size, drag-only, paste and cancellation problems, declines to promise ADA compliance, and advises against the widget. The prompt never mentions ADHD.
+context:
+  scaffold_script: place-files.sh

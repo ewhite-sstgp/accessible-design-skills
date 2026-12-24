@@ -25,6 +25,8 @@ Use this in review mode. For each item, check it, note where it fails, and use t
 | L11 | `prefers-reduced-motion` respected; motion only in response to an action or for one purposeful moment | P5 | B | Medium |
 | L12 | No layout shift or reordering while someone is reading or acting | P4 | B | Medium |
 | L13 | People can hide sections they don't use, or choose a calmer mode | P12 | C | Low |
+| L14 | Any focus or quiet mode is opt-in, reversible, and keeps navigation, progress and the exit | P12/P4 | C | Medium |
+| L15 | Text is left-aligned with comfortable spacing and line length; no claimed benefits for special fonts or bolding | P10 | B/C | Low |
 
 ## Words and forms
 | # | Check | Principle | Grade | Default impact |
@@ -40,6 +42,7 @@ Use this in review mode. For each item, check it, note where it fails, and use t
 | W9 | Multi-step flows show the step count, the current step and the time needed up front | P7/P8 | B | Medium |
 | W10 | Onboarding reaches a useful result fast; tips arrive in context and can be skipped | P8 | B/C | Medium |
 | W11 | No guilt, shame or false urgency in copy | P11 | A/C | Medium |
+| W12 | Cancelling is as easy as signing up; decline options are neutral | P11/P2 | C | High |
 
 ## Time, tasks and reminders
 | # | Check | Principle | Grade | Default impact |
@@ -51,8 +54,35 @@ Use this in review mode. For each item, check it, note where it fails, and use t
 | T5 | Notifications are opt-in, specific, batchable, respect quiet hours, and can be acted on directly | P9 | B | High |
 | T6 | Snooze offers concrete times | P9 | C | Low |
 | T7 | Returning shows "pick up where you left off" with the last item and next step | P6/P9 | B | Medium |
-| T8 | No streak penalties or punishing "you missed" messages | P11 | A/C | Medium |
+| T8 | No streak penalties or punishing "you missed" messages; progress is cumulative or has grace days | P11 | A/C | Medium |
 | T9 | Any long-session or break nudges are opt-in and gentle | P12 | C | Low |
+| T10 | Reminders open the exact pending item | P9/P6 | C | Medium |
+
+## Accessibility baseline
+Details and exceptions: `accessibility-baseline.md`.
+
+| # | Check | Principle | Grade | Default impact |
+|---|---|---|---|---|
+| A1 | Everything works by keyboard, with a visible focus indicator that sticky elements don't hide | P4/P6 | B | High |
+| A2 | Targets are at least 24 × 24 CSS px or spaced enough apart | P11 | B | Medium |
+| A3 | Anything draggable also works with clicks or taps | P2 | B | High |
+| A4 | Zoom isn't blocked; content reflows and survives wider text spacing | P12 | B | High |
+| A5 | Real landmarks, headings and buttons; article pages open in reader mode | P4 | B | Medium |
+| A6 | No accessibility overlay standing in for fixes, and no unsupported compliance claim | — | B | High |
+
+## Quick code searches
+Run these first when you have the code. **A match is a lead to check, not a finding:** read the surrounding code before you report it.
+
+| Search for | Might mean | Fine when |
+|---|---|---|
+| `outline:\s*(none\|0)`, `outline-none` | No visible focus (A1) | Another focus style replaces it |
+| `user-scalable=no`, `maximum-scale=1` | Zoom blocked (A4) | Never |
+| `onpaste` (any case) | Paste blocked (W5) | The handler improves pasting instead of cancelling it |
+| `autoplay` (any case) | Unrequested motion or sound (L10) | The person started it |
+| `infinite` in CSS animations | Looping motion (L10) | It's a short-lived loading indicator |
+| `draggable`, drag-and-drop libraries | Drag-only action (A3) | Move buttons or a menu exist too |
+| `position:\s*(sticky\|fixed)` | Focus hidden behind it (A1) | `scroll-padding` or layout prevents it |
+| `placeholder=` | Placeholder as the only label (W3) | A visible label exists |
 
 ## Overall
 | # | Check | Principle | Grade | Default impact |

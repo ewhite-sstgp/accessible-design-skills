@@ -13,21 +13,23 @@ Read this when the project uses React. These are the React versions of the trick
 ```tsx
 import { useId, useState } from 'react';
 
-export function Field({ label, hint, validate, ...input }: {
+export function Field({ label, hint, validate, id: idProp, onBlur, ...input }: {
   label: string; hint?: string; validate?: (v: string) => string | null;
 } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const id = useId();
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const [error, setError] = useState<string | null>(null);
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {hint && <p id={`${id}-hint`} className="hint">{hint}</p>}
+      {/* Spread first, so callers can't switch off the label link or validation by accident */}
       <input
+        {...input}
         id={id}
         aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined}
         aria-invalid={!!error}
-        onBlur={e => setError(validate?.(e.currentTarget.value) ?? null)}
-        {...input}
+        onBlur={e => { setError(validate?.(e.currentTarget.value) ?? null); onBlur?.(e); }}
       />
       {error && <p id={`${id}-error`} className="error">{error}</p>}
     </div>
@@ -60,7 +62,7 @@ export function loadDraft<T>(key: string, fallback: T): T {
 }
 
 // <p role="status" aria-live="polite" className="save-status">{status === 'saved' ? 'Saved' : ''}</p>
-// Never autosave passwords or payment details.
+// Never autosave passwords or payment details: this hook stores everything in `value`, so leave them out of it.
 ```
 
 ## 3. Undo toast — P11
@@ -74,15 +76,22 @@ export const useUndoToast = () => useContext(ToastCtx);
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<Toast>(null);
   const timer = useRef<number | undefined>(undefined);
+  const region = useRef<HTMLDivElement>(null);
   const show = useCallback((t: NonNullable<Toast>) => {
     setToast(t);
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setToast(null), 8000);
+    // Stay open while someone is pointing at the toast or has focus in it
+    const hideWhenIdle = () => {
+      if (region.current?.querySelector('.toast')?.matches(':hover, :focus-within')) {
+        timer.current = window.setTimeout(hideWhenIdle, 2000);
+      } else setToast(null);
+    };
+    timer.current = window.setTimeout(hideWhenIdle, 8000);
   }, []);
   return (
     <ToastCtx.Provider value={show}>
       {children}
-      <div role="status" aria-live="polite" className="toast-region">
+      <div ref={region} role="status" aria-live="polite" className="toast-region">
         {toast && (
           <div className="toast">
             {toast.message}

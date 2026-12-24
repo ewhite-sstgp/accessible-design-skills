@@ -44,19 +44,27 @@ Say what to type. Don't say what they did wrong.
 ```js
 const KEY = 'draft:profile';
 const form = document.querySelector('form');
+// Never store passwords, one-time codes, card details or files.
+// Card fields need autocomplete="cc-…"; mark anything else private with data-no-save.
+function canStore(name) {
+  const field = form.elements.namedItem(name);
+  const hint = field?.getAttribute?.('autocomplete') ?? '';
+  return !['password', 'file'].includes(field?.type)
+    && !/\bcc-|one-time-code|password/.test(hint)
+    && !field?.hasAttribute?.('data-no-save');
+}
 // Restore
 const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
 for (const [name, value] of Object.entries(saved)) {
   const field = form.elements.namedItem(name);
-  if (field && field.type !== 'password') field.value = value;
+  if (field && canStore(name)) field.value = value;
 }
-// Save (debounced); never store passwords or card numbers
+// Save (debounced)
 let timer;
 form.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    const data = Object.fromEntries(
-      [...new FormData(form)].filter(([n]) => form.elements.namedItem(n)?.type !== 'password'));
+    const data = Object.fromEntries([...new FormData(form)].filter(([n]) => canStore(n)));
     localStorage.setItem(KEY, JSON.stringify(data));
     document.getElementById('save-status').textContent = 'Saved';
   }, 600);
@@ -79,7 +87,13 @@ function showUndo(message, undo) {
   const toast = document.getElementById('toast');
   toast.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toast.hidden = true; undoFn = null; }, 8000);
+  toastTimer = setTimeout(hideToastWhenIdle, 8000);
+}
+// Stay open while someone is pointing at the toast or has focus in it
+function hideToastWhenIdle() {
+  const toast = document.getElementById('toast');
+  if (toast.matches(':hover, :focus-within')) { toastTimer = setTimeout(hideToastWhenIdle, 2000); return; }
+  toast.hidden = true; undoFn = null;
 }
 document.getElementById('toast-undo').addEventListener('click', () => {
   undoFn?.(); undoFn = null;
@@ -92,7 +106,7 @@ function deleteTask(task) {
   showUndo(`Deleted “${task.title}”`, () => restoreTask(task));
 }
 ```
-Give people at least 8 seconds, and don't let the toast cover the primary action. Keep real confirmation dialogs for truly irreversible actions, and name the action on the button ("Delete 3 files").
+Give people at least 8 seconds, and don't let the toast cover the primary action. A toast is easy to miss, so for anything that matters also keep a slower way back, such as a "Recently deleted" list. Keep real confirmation dialogs for truly irreversible actions, and name the action on the button ("Delete 3 files").
 
 ## 5. Reduced motion — P5
 ```css
@@ -168,7 +182,9 @@ function dueLabel(date, now = new Date()) {
   if (diff === 0) return `Today, ${time}`;
   if (diff === 1) return `Tomorrow, ${time}`;
   if (diff > 1 && diff < 7) return `${weekday} ${time} (in ${diff} days)`;
-  if (diff < 0) return `Was due ${weekday}`; // neutral, no red alarm
+  if (diff === -1) return 'Was due yesterday'; // neutral, no red alarm
+  if (diff < 0 && diff > -7) return `Was due ${weekday}`;
+  if (diff < 0) return `Was due ${date.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}`;
   return date.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
 }
 const durationLabel = m => m <= 10 ? 'Quick' : m < 60 ? `About ${m} min` : `About ${Math.round(m / 30) / 2} hours`;

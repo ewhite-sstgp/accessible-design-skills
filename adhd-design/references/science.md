@@ -13,7 +13,8 @@ Read this when you need to justify a choice, explain it to someone, or judge how
 8. Interruptions and resuming (general cognition)
 9. Hyperfocus
 10. If-then plans and task starting
-11. Where the evidence is thin
+11. Reading aids: fonts, bolding and spacing
+12. Where the evidence is thin
 
 ## 1. Ground rules
 
@@ -37,7 +38,7 @@ Children with ADHD show large working-memory deficits in both verbal and visuosp
 
 Adults with ADHD were far more disrupted by salient, task-irrelevant images (cartoon characters) than controls. Raising the **perceptual load** of the task itself (giving the eyes more relevant work) reduced that extra distraction (Forster et al., 2014).
 
-**For design:** irrelevant, salient elements (autoplay, animated ads, badges, carousels, pulsing promos) are much more costly for ADHD users. Keep peripheral areas quiet and make the task itself the most visually engaging thing on screen. This doesn't mean making the page bland.
+**For design:** irrelevant, salient elements (autoplay, animated ads, badges, carousels, pulsing promos) are much more costly for ADHD users. Keep peripheral areas quiet and make the task itself the most visually engaging thing on screen. This doesn't mean making the page bland. In a small interview study, people with ADHD reported understimulation as well as overstimulation when watching videos (Jiang et al., 2025, 20 participants).
 
 ## 5. Time perception — Grade A
 
@@ -75,7 +76,15 @@ Children with ADHD who made "if X, then I will Y" plans (implementation intentio
 
 **For design:** let people attach a concrete trigger to a task ("when I sit down after lunch…", "at 9 am"). Make starting one tiny first step easy. The studies are small and mostly with children, so treat this as promising, not proven, for adult UI.
 
-## 11. Where the evidence is thin
+## 11. Reading aids — Grade B (not tested with ADHD readers)
+
+- **Bionic Reading** (bold word beginnings) didn't change reading times across 100 paragraphs (Snell, 2024). It also didn't change reading speed or eye movements in 53 adults, though the author notes that long-term use is untested (Beelders, 2025).
+- **OpenDyslexic** didn't improve reading rate or accuracy in a small study of elementary students with dyslexia, and none of them preferred it (Wery & Diliberto, 2017).
+- **Spacing** made a difference where letterforms didn't. Among 64 children with dyslexia and 64 without, wider letter spacing slowed reading unless word spacing grew too (Galliussi et al., 2020).
+
+**For design:** put effort into spacing, line length and structure. Offer special fonts or bolding only as a preference, and don't promise results.
+
+## 12. Where the evidence is thin
 
 - Almost no controlled studies test specific UI patterns (e.g. "pick for me", timers, body-doubling features) with ADHD users. Those patterns are Grade C and need user testing.
 - Much ADHD technology research is with children. Adult evidence is growing but sparse (Spiel et al., 2022).

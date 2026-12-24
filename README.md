@@ -62,7 +62,7 @@ For Cursor, Copilot or any project's `CLAUDE.md`:
 To add a five-point check to your team's pull requests, copy [`.github/PULL_REQUEST_TEMPLATE/adhd_design_check.md`](.github/PULL_REQUEST_TEMPLATE/adhd_design_check.md) into your repo.
 
 ## What the tests cover
-`adhd-design/evals/` holds four test cases, runnable with `claude plugin eval`:
+`adhd-design/evals/` holds five test cases, runnable with `claude plugin eval`:
 
 | Case | Checks |
 |---|---|
@@ -70,8 +70,9 @@ To add a five-point check to your team's pull requests, copy [`.github/PULL_REQU
 | `design-signup-form` | step progress, persistent labels, fix-it errors, nothing lost, a default plan, paste and autofill allowed |
 | `review-cluttered-dashboard` | ranked findings that flag motion, pop-ups, fake urgency, shaming, button overload and a vague error, each with an evidence grade, without editing the file |
 | `review-habit-notifications` | guilt-free rewrites, fewer and batched reminders, no comparison or fake urgency, actionable notifications |
+| `review-account-page` | a prompt that never mentions ADHD: hidden focus, blocked zoom and paste, drag-only actions, hard cancellation, an accessibility widget, and no promise of ADA compliance |
 
-In the first round, the skill passed 25/25 checks. Claude without the skill passed 23/25. The baseline did well because these prompts already mention ADHD. The skill's main additions were graded, cited findings, autosave and resume, and the design notes.
+In the first round (the first four cases), the skill passed 25/25 checks. Claude without the skill passed 23/25. The baseline did well because these prompts already mention ADHD. The skill's main additions were graded, cited findings, autosave and resume, and the design notes.
 
 ## Why this exists
 Built for someone I love, and open-sourced for everyone.

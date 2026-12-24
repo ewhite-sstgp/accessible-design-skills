@@ -1,6 +1,6 @@
 ---
 name: adhd-design
-description: Evidence-graded, ADHD-considerate design for any user interface — layout and navigation, choice and search, motion and sensory load, wording, forms and errors, time, tasks, reminders and interruptions. Use it whenever you design, build, restyle or review a screen, page, app, dashboard, form, onboarding flow, checklist, planner, reminder or notification system, and whenever the user mentions ADHD, neurodivergent users, executive function, focus, overwhelm, "too much on the screen", choice paralysis, procrastination, time blindness, forgetting, or making something calmer or easier to use — even if they don't name ADHD. Also use it to audit an existing UI ("review this page", "is this overwhelming?") and report ranked findings with fixes.
+description: Evidence-graded, ADHD-considerate design for any user interface — layout and navigation, choice and search, motion and sensory load, wording, forms and errors, time, tasks, reminders and interruptions. Use it whenever you design, build, restyle or review a screen, page, app, dashboard, form, onboarding flow, checklist, planner, reminder or notification system, and whenever the user mentions ADHD, neurodivergent users, executive function, focus, overwhelm, "too much on the screen", choice paralysis, procrastination, time blindness, forgetting, or making something calmer or easier to use — even if they don't name ADHD. Also use it to audit an existing UI ("review this page", "is this overwhelming?") and report ranked findings with fixes. Not for backend, API or database work with no user-facing screen.
 ---
 
 # ADHD-considerate design
@@ -42,6 +42,7 @@ Use this when you are building or changing a UI.
    - copy, labels, instructions, forms, errors, onboarding, empty states → `references/words-forms.md`
    - deadlines, countdowns, reminders, notifications, multi-step tasks, saving and resuming → `references/time-tasks.md`
    - ready-made code for labels, kind errors, autosave, undo toasts, reduced motion, progress, filters, resume and time labels → `references/patterns-html-css.md` (or `references/patterns-react.md` for React)
+   - keyboard, focus, target size, dragging, zoom, or any question about WCAG, ADA or accessibility widgets → `references/accessibility-baseline.md`
 3. **Don't overclaim or over-accommodate.** Don't strip a product of all delight: one purposeful moment of motion or colour is fine, and often helps. Don't label anything "ADHD mode" or treat users as broken (Spiel et al., 2022); these are good defaults for everyone.
 4. **In your final summary**, include a short "Considerate design" note listing the accommodations you made and any you chose not to make, with a word on why. Keep it to a few bullets.
 
@@ -70,6 +71,8 @@ Use this when asked to review, audit or critique an existing UI (code, screensho
 ```
 
 Impact means how badly it blocks the main job: **High** stops or derails it, **Medium** adds noticeable effort or stress, **Low** is polish. Don't change code in review mode unless asked; offer to.
+
+**Don't certify compliance.** This review covers cognitive load and common code problems. If compliance comes up, say that it can't establish ADA or WCAG compliance, and that keyboard, screen-reader and user testing are still needed.
 
 **Compact format.** When the review is for a pull request, a ticket or a quick check, or the person asks for something short, use a table instead, with P0 = High, P1 = Medium and P2 = Low:
 

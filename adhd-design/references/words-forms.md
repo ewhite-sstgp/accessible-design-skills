@@ -11,6 +11,7 @@ Read this when you're writing copy, labels, instructions, forms, error messages,
 6. Empty states
 7. Onboarding
 8. Tone
+9. Leaving, cancelling and declining
 
 ## 1. Plain, scannable writing — B (W3C COGA)
 - **Important thing first.** Lead with what the person needs to do or know, then the detail.
@@ -63,3 +64,10 @@ Read this when you're writing copy, labels, instructions, forms, error messages,
 ## 8. Tone — C
 - Warm, plain and neutral. Encourage without pressure: "Nice — 3 done today" is fine. "Don't break your streak!" and "You've been away for 12 days…" are not.
 - Avoid false urgency ("Only 2 left!", fake timers). It exploits impulsivity, and is a dark pattern for everyone.
+
+## 9. Leaving, cancelling and declining — C
+Long cancellation routes lean on planning and follow-through, which ADHD makes harder (executive function, A).
+- **Cancelling is as easy as signing up:** same channel, about as many steps, and findable from account settings. No phone call for something that was started online.
+- **Decline options are neutral and easy to see:** "No thanks", not "No, I don't like saving money" (confirmshaming).
+- Say what happens next: when access ends, what is kept, and how to come back.
+- Remind people before a free trial becomes paid, with a cancel link in the reminder.

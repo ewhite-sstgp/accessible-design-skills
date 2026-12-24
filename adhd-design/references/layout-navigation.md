@@ -10,7 +10,7 @@ Read this when you're laying out screens, building navigation, lists, search, fi
 5. Search and filters
 6. Predictable navigation
 7. Motion, sound and visual noise
-8. Density and whitespace
+8. Density, whitespace and reading comfort
 9. Personal controls
 10. Anti-patterns
 
@@ -60,9 +60,11 @@ Each screen should have one primary purpose that a newcomer can name in five sec
 - No flashing (WCAG 2.3.1). Avoid looping attention-grabbers like pulsing badges, bouncing icons and animated ads near the task; salient irrelevant elements cost ADHD users disproportionately (Forster et al., 2014).
 - Badges and red dots imply urgency. Use them only for things that really need action.
 
-## 8. Density and whitespace — C (B via COGA)
+## 8. Density, whitespace and reading comfort — C (B via COGA, and for the reading studies)
 - Comfortable spacing between groups; dense tables only where scanning many values is the job.
-- Line length around 50–80 characters; generous line height for body text.
+- Line length around 50–80 characters, line height about 1.5, body text at 16 px or more, left-aligned.
+- **Get spacing right before changing the font.** If you widen letter spacing, widen word spacing too: in a study of children with and without dyslexia, wider letter spacing without wider word spacing slowed reading, and special letterforms made no difference (Galliussi et al., 2020).
+- **Bionic Reading and dyslexia fonts are optional toggles at most.** Controlled tests found no reading-speed gain from Bionic Reading (Snell, 2024; Beelders, 2025) and no speed or accuracy gain from OpenDyslexic (Wery & Diliberto, 2017). None of these studies tested ADHD readers. Some people simply like them, so offering a choice is fine; claiming a benefit isn't.
 - Limit simultaneous accent colours. Reserve the strongest colour for the primary action and real alerts.
 
 ## 9. Personal controls — C (A for variability)
@@ -72,6 +74,10 @@ People with ADHD differ widely: some need stimulation, some need quiet. Where it
 - the choice to show or hide private or sensitive sections;
 - remembered preferences (sort order, view) per person, with an easy reset.
 
+**Calm doesn't mean blank.** In interviews about watching video, 20 people with ADHD described both overstimulation and *under*stimulation, and managed it with playback speed, captions and timestamps (Jiang et al., 2025). Keep clear boundaries, headings and some visual variety, so sections don't all look alike. For video and audio, offer speed control, captions and chapter markers.
+
+**If you build a focus or quiet mode**, make it opt-in and reversible in one tap. Hide decoration and promotions; keep navigation, labels, help, progress and the way out. Name it for what it does ("Hide extras"), not for a diagnosis, and never ask for one to turn it on.
+
 ## 10. Anti-patterns to flag in reviews
 - Home screens that show everything at once (all projects, all stats, all promos).
 - Carousels, autoplay video, animated ads or chat bubbles that pop up near the main task.
@@ -80,3 +86,5 @@ People with ADHD differ widely: some need stimulation, some need quiet. Where it
 - Filters that persist invisibly; "No results" with no reason.
 - Layouts that move content as it loads (layout shift) or reorder lists while someone is reading.
 - Infinite scroll with no end or position marker for task-oriented content.
+- Focus modes that remove navigation, labels or the exit along with the clutter.
+- Claims that a font or bolding style makes people with ADHD read faster.
