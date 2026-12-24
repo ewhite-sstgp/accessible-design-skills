@@ -1,0 +1,16 @@
+{
+  "name": "accessible-design-skills-tests",
+  "private": true,
+  "type": "module",
+  "description": "Development-only checks. Never packaged with a skill.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

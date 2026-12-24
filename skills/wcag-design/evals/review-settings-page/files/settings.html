@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings – Pawline</title>
+<style>
+body { font-family: sans-serif; margin: 0; }
+header { position: sticky; top: 0; height: 96px; background: #fff; border-bottom: 1px solid #767676; }
+main { padding: 24px; max-width: 640px; }
+.menu .sub { display: none; }
+.menu:hover .sub { display: block; }
+.switch { width: 44px; height: 24px; border-radius: 12px; background: #999; cursor: pointer; }
+.switch.on { background: #0b5d3b; }
+.status { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c00000; }
+</style>
+</head>
+<body>
+<header>
+  <div class="menu"><span>Account</span>
+    <ul class="sub"><li><a href="/orders">Orders</a></li><li><a href="/logout">Sign out</a></li></ul>
+  </div>
+</header>
+<main>
+<h1>Settings</h1>
+<p>Email reminders</p>
+<div class="switch on" onclick="this.classList.toggle('on')"></div>
+<p>Payment method <span class="status"></span></p>
+<label for="phone">Phone</label>
+<input id="phone" name="phone">
+<p>Drag your pets into the order you want.</p>
+<ul><li draggable="true">Biscuit</li><li draggable="true">Mango</li></ul>
+<div id="saved"></div>
+<button type="button" onclick="document.getElementById('saved').textContent = 'Saved'">Save</button>
+</main>
+</body>
+</html>

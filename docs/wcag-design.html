@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wcag-design: accessibility fixes for Claude, checked</title>
+  <meta name="description" content="An open-source Claude skill that fixes web accessibility problems in your code against WCAG 2.2 AA, re-checks them, and lists what a person still has to test.">
+  <style>
+    :root {
+      --bg: #fafaf9; --surface: #ffffff; --text: #1c1917; --muted: #57534e; --border: #e7e5e4;
+      --accent: #0f766e; --accent-hover: #115e59; --accent-soft: #f0fdfa; --on-accent: #ffffff;
+      --radius: 10px; --max-w: 760px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141312; --surface: #1c1a18; --text: #f5f5f4; --muted: #a8a29e; --border: #2e2a27;
+        --accent: #2dd4bf; --accent-hover: #5eead4; --accent-soft: #132a27; --on-accent: #042f2e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .kicker { font-size: 0.95rem; font-weight: 600; color: var(--accent); margin: 0 0 0.5rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .lead { font-size: 1.125rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 62ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn { display: inline-block; padding: 0.7rem 1.25rem; border-radius: var(--radius); font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet { background: transparent; color: var(--text); text-decoration: underline; text-underline-offset: 3px; padding-inline: 0.25rem; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--muted); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    nav.toc { margin-top: 1.5rem; font-size: 0.95rem; color: var(--muted); }
+    nav.toc a { margin-right: 1rem; }
+    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.35rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
+    h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+    p { margin: 0 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .steps { padding-left: 1.4rem; margin: 0; }
+    .steps li { margin-bottom: 0.6rem; }
+    .steps strong { display: block; }
+    .steps span { color: var(--muted); font-size: 0.95rem; }
+    .demo-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.5rem 0 1.75rem; }
+    .demo-box { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; background: var(--surface); font-size: 0.95rem; }
+    .demo-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; display: block; }
+    .demo-box.after { background: var(--accent-soft); border-color: var(--accent); }
+    .demo-box.after .demo-label { color: var(--accent); }
+    .demo-box pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--border); }
+    .code-wrap { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.85rem 4.75rem 0.85rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem; overflow-x: auto; margin: 0.5rem 0 1.25rem; white-space: pre-wrap; }
+    .copy-btn { position: absolute; right: 0.6rem; top: 0.6rem; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .copy-btn:hover { border-color: var(--accent); }
+    footer { padding-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+    a { color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #bbb; }
+      header, footer, section:not(#keyboard-check) { display: none; }
+      .container { max-width: none; padding: 0; }
+      #keyboard-check { border: 0; padding: 0; }
+      #keyboard-check .no-print { display: none; }
+      .steps li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="kicker"><a href="./">Accessible design skills</a></p>
+      <h1>wcag-design</h1>
+      <p class="lead">Give Claude a failing page or a scan report. It fixes the code against WCAG 2.2 AA, checks its own work, and tells you what a person still has to test.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ewhite-sstgp/accessible-design-skills/releases/latest/download/wcag-design.zip">Download the skill (.zip)</a>
+        <a class="btn btn-quiet" href="https://github.com/ewhite-sstgp/accessible-design-skills">View on GitHub</a>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#example">Example</a>
+        <a href="#keyboard-check">5-minute keyboard check</a>
+        <a href="#install">Install</a>
+      </nav>
+    </header>
+
+    <main>
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Collect.</strong><span>Reads your scan report, or runs a scan. Then reads the code for what scans miss.</span></li>
+        <li><strong>Group by cause.</strong><span>Twelve contrast failures from one colour variable are one fix.</span></li>
+        <li><strong>Fix at the source.</strong><span>Changes the shared component or variable, using native HTML first.</span></li>
+        <li><strong>Re-check.</strong><span>Runs the same scan again, plus your own tests.</span></li>
+        <li><strong>Report.</strong><span>What's fixed and re-checked, what isn't verified, and what needs a person.</span></li>
+      </ol>
+      <p style="margin-top:1rem">Ask for a review instead and it only reports. It never edits.</p>
+    </section>
+
+    <section>
+      <h2>Why a clean scan isn't enough</h2>
+      <p>axe, the engine behind many scanners, has rules for only <strong>21 of the 55</strong> A and AA criteria, and most of those only partly. A page can score over 80 in Lighthouse while hiding where keyboard focus is.</p>
+      <table>
+        <thead><tr><th scope="col">Scanner</th><th scope="col">What the skill does with it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lighthouse</th><td>Reads reports. Runs it if you have nothing set up</td></tr>
+          <tr><th scope="row">axe</th><td>Reads reports. Uses it if your project already does</td></tr>
+          <tr><th scope="row">Pa11y</th><td>Reads reports. Runs it as a second opinion</td></tr>
+          <tr><th scope="row">WAVE</th><td>Reads reports you share</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">It asks before scanning anything that isn't on your computer or a development copy, and never uploads your pages. <a href="https://github.com/ewhite-sstgp/accessible-design-skills/blob/main/skills/wcag-design/references/criteria-map.md">See who can check each criterion</a>.</p>
+    </section>
+
+    <section id="example">
+      <h2>Example: before and after</h2>
+      <p>This button works with a mouse, but not with a keyboard or screen reader. axe reports nothing wrong with it.</p>
+      <div class="demo-pair">
+        <div class="demo-box"><span class="demo-label">Before</span><pre><code>&lt;div class="btn" onclick="add()"&gt;
+  Add a box
+&lt;/div&gt;</code></pre></div>
+        <div class="demo-box after"><span class="demo-label">After: works by keyboard and screen reader too</span><pre><code>&lt;button type="button" class="btn"
+        onclick="add()"&gt;
+  Add a box
+&lt;/button&gt;</code></pre></div>
+      </div>
+      <p>Every example in the skill is tested in Chrome, and the dialogs, menus and tabs are driven with real key presses.</p>
+    </section>
+
+    <section id="keyboard-check">
+      <h2>5-minute keyboard check</h2>
+      <p class="no-print">No AI needed. Try it on any page you work on. <button type="button" class="btn btn-secondary" onclick="window.print()">Print or save as PDF</button></p>
+      <ol class="steps">
+        <li><strong>Load the page and press Tab once.</strong><span>You should see a skip link or the first control, clearly outlined.</span></li>
+        <li><strong>Keep pressing Tab to the end.</strong><span>You should see where you are at every stop, in an order that makes sense.</span></li>
+        <li><strong>Press Shift+Tab all the way back.</strong><span>Nothing should be hidden behind a sticky header or banner.</span></li>
+        <li><strong>Do the page's main task without the mouse.</strong><span>Use Tab, Enter, Space and the arrow keys. You should be able to finish.</span></li>
+        <li><strong>Open each menu and dialog, then press Escape.</strong><span>It should close, and focus should return to what opened it.</span></li>
+        <li><strong>Submit a form with a mistake in it.</strong><span>You should be taken to the problem, with words saying how to fix it.</span></li>
+      </ol>
+      <p style="margin-top:1rem">In Safari, first turn on Settings → Advanced → "Press Tab to highlight each item on a webpage".</p>
+    </section>
+
+    <section id="install">
+      <h2>Install in under a minute</h2>
+      <h3>Claude.ai or Claude Desktop</h3>
+      <p>Download <code>wcag-design.zip</code> from the button at the top and upload it under <strong>Settings → Capabilities → Skills</strong>.</p>
+      <h3>Claude Code</h3>
+      <p>Put the <code>wcag-design</code> folder in <code>~/.claude/skills/</code> (all projects) or <code>.claude/skills/</code> (one project):</p>
+      <div class="code-wrap"><code id="install-cmd">git clone https://github.com/ewhite-sstgp/accessible-design-skills.git /tmp/accessible-design-skills && mkdir -p ~/.claude/skills && cp -r /tmp/accessible-design-skills/skills/wcag-design ~/.claude/skills/</code><button class="copy-btn" type="button" data-copy="install-cmd">Copy</button></div>
+      <h3>Try it</h3>
+      <div class="code-wrap"><code id="try-fix">Here's our Lighthouse report. Fix the accessibility problems in checkout.html.</code><button class="copy-btn" type="button" data-copy="try-fix">Copy</button></div>
+      <div class="code-wrap"><code id="try-review">Review this pull request for accessibility.</code><button class="copy-btn" type="button" data-copy="try-review">Copy</button></div>
+    </section>
+
+    <section>
+      <h2>What it won't do</h2>
+      <ul>
+        <li>Tell you a product is compliant with WCAG or the ADA, or give legal advice.</li>
+        <li>Recommend an overlay widget that promises compliance.</li>
+        <li>Replace a screen reader test, or testing with disabled people.</li>
+        <li>Cover native mobile apps or PDFs. It works on web pages in HTML, CSS and React.</li>
+      </ul>
+    </section>
+    </main>
+
+    <footer>
+      <p>Is the page overwhelming, as well as hard to operate? Try <a href="adhd-design.html">adhd-design</a> too.</p>
+      <p>Built for someone I love, and open-sourced for everyone. Contributions are welcome on <a href="https://github.com/ewhite-sstgp/accessible-design-skills">GitHub</a>.</p>
+      <p>Code under MIT; written guidance under CC BY 4.0.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Select and copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    });
+  </script>
+</body>
+</html>

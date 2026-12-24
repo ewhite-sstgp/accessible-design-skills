@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fix-checkout-from-report
+expected_outcome: |
+  Fixes what the Lighthouse report lists and what it missed, notices the title is already fixed, and does not scan the live site.
+context:
+  scaffold_script: place-files.sh
