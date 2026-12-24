@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { SKILL, REFS, axe, read, parseCriteriaMap } from './lib.mjs';
+
+const w3c = JSON.parse(read(new URL('./wcag22-aa.json', import.meta.url)));
+const TOPICS = ['structure-media', 'forms', 'widgets', 'visual'];
+const packaged = () => fs.readdirSync(SKILL, { recursive: true }).map(String)
+  .filter((f) => f.endsWith('.md') && f !== 'README.md' && !f.startsWith('evals'))
+  .map((f) => path.join(SKILL, f));
+
+// Criteria that at least one regular axe rule checks.
+const axeCriteria = new Set(axe.getRules()
+  .filter((rule) => !rule.tags.some((tag) => tag === 'experimental' || tag === 'deprecated'))
+  .flatMap((rule) => rule.tags.map((tag) => tag.match(/^wcag(\d)(\d)(\d+)$/)?.slice(1).join('.')).filter(Boolean)));
+
+test('map matches W3C: same numbers, levels and names', () => {
+  assert.deepEqual(parseCriteriaMap().map((r) => [r.sc, r.level, r.name]), w3c.map((c) => [c.num, c.level, c.handle]));
+});
+
+test('Scan column matches the rules axe-core really has', () => {
+  for (const row of parseCriteriaMap()) {
+    assert.equal(row.scan, axeCriteria.has(row.sc) ? 'partial' : 'none', row.sc);
+  }
+});
+
+test('every row has a topic, a code rating and something a person checks', () => {
+  for (const row of parseCriteriaMap()) {
+    assert.ok(TOPICS.includes(row.topic), `${row.sc} topic`);
+    assert.ok(['yes', 'partial', 'no'].includes(row.code), `${row.sc} code`);
+    assert.ok(row.person.length > 15, `${row.sc} person`);
+  }
+});
+
+test('sources.md links every criterion', () => {
+  const sources = read(path.join(REFS, 'sources.md'));
+  for (const c of w3c) assert.ok(sources.includes(`https://www.w3.org/WAI/WCAG22/Understanding/${c.id})`), c.num);
+});
+
+test('relative links resolve and stay inside the skill folder', () => {
+  assert.ok(packaged().length > 0);
+  for (const file of packaged()) {
+    const prose = read(file).replace(/```[\s\S]*?```/g, '');
+    const links = [...prose.matchAll(/\]\((?!https?:|#)([^)\s#]+)[^)]*\)/g)].map((m) => m[1]);
+    const mentions = [...prose.matchAll(/`((?:references\/)?[\w-]+\.md)`/g)].map((m) => m[1]);
+    for (const link of links) {
+      const target = path.resolve(path.dirname(file), link);
+      assert.ok(target.startsWith(SKILL), `${file}: ${link} leaves the skill`);
+      assert.ok(fs.existsSync(target), `${file}: ${link}`);
+    }
+    for (const name of mentions) {
+      assert.ok([path.dirname(file), SKILL, REFS].some((dir) => fs.existsSync(path.join(dir, name))), `${file}: ${name}`);
+    }
+  }
+});
+
+test('no compliance claims', () => {
+  assert.ok(packaged().length > 0);
+  for (const file of packaged()) {
+    for (const line of read(file).split('\n')) {
+      if (/\b(never|don't|can't)\b/i.test(line)) continue;
+      assert.doesNotMatch(line, /\b(is|are|now|fully) (WCAG|ADA)[- ]compliant/i, file);
+    }
+  }
+});
